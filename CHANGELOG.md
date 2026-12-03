@@ -8,6 +8,8 @@ Pre-stable releases (`v0.x.y`) make no API-stability promise -- breaking changes
 
 ## [Unreleased]
 
+## [0.0.5] - 2026-12-03
+
 ### Fixed
 
 - A KafkaAccess whose topics were just created no longer reports them as
