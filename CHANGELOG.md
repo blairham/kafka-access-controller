@@ -10,6 +10,13 @@ Pre-stable releases (`v0.x.y`) make no API-stability promise -- breaking changes
 
 ### Fixed
 
+- A KafkaAccess whose topics were just created no longer reports them as
+  pending for an hour. Since 0.0.4 a status write does not reconcile, and the
+  re-plan right after an apply could see the new topics as still missing, so
+  `Converged` stayed `False` until the hourly drift check and anything waiting
+  on it (k5s rigs: https://github.com/pinpredict/k5s/issues/365) timed out.
+  k8s-controller-kit v0.0.3 re-plans soon (2s, doubling up to the drift
+  interval) while an apply leaves steps pending.
 - The controller's Kubernetes Events (`IAMPolicyFailed`, the kit's
   `PartiallyApplied` and reconcile warnings) are recorded again. Since the
   move to the events-API recorder (k8s-controller-kit v0.0.2), controller-runtime

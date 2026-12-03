@@ -5,7 +5,7 @@ go 1.27.4
 require (
 	github.com/aws/aws-msk-iam-sasl-signer-go v1.0.4
 	github.com/aws/aws-sdk-go-v2/config v1.33.23
-	github.com/blairham/k8s-controller-kit v0.0.2
+	github.com/blairham/k8s-controller-kit v0.0.3
 	github.com/hashicorp/cli v1.1.7
 	github.com/prometheus/client_golang v1.25.0
 	github.com/twmb/franz-go v1.22.3
